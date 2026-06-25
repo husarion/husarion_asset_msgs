@@ -1,0 +1,19 @@
+# Fetch a byte range of a package:// asset (mesh, texture, URDF resource).
+#
+# Chunking is built in: request [offset, offset+length); the response carries
+# total_size + content_hash describing the WHOLE asset so the client knows when
+# it is done and can cache across sessions (ETag-style). offset:0, length:0
+# degenerates to a single-shot fetch for small assets.
+
+# --- Request ---
+string uri          # e.g. "package://rosbot_description/meshes/rosbot_xl/body.dae"
+uint64 offset       # byte offset to start at (0 = from the beginning)
+uint32 length       # max bytes to return (0 = as many as fit in one response)
+---
+# --- Response ---
+bool   success
+string error          # human-readable; empty on success
+string media_type     # optional, e.g. "model/stl", "model/vnd.collada+xml"
+uint64 total_size     # full asset size in bytes — lets the client drive chunking
+string content_hash   # e.g. "sha256:..." of the FULL asset; stable across chunks
+uint8[] data          # the requested byte range (empty on failure)

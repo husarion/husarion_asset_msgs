@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  colcon:
+    runs-on: ubuntu-latest
+    container: ros:jazzy-ros-base
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: src/husarion_asset_msgs
+      - name: Build
+        run: |
+          . /opt/ros/jazzy/setup.sh
+          colcon build --packages-select husarion_asset_msgs
+      - name: Test
+        run: |
+          . /opt/ros/jazzy/setup.sh
+          colcon test --packages-select husarion_asset_msgs --return-code-on-test-failure
