@@ -61,7 +61,14 @@ No primitive/geometry/box semantics. The contract resolves URIs → bytes, full 
 
 ## Conformance
 
-A downloadable conformance suite — reference client + server fixtures + test vectors — ships alongside the reference server so third-party implementations can self-validate. (Tracked in [`husarion_rosbridge`](https://github.com/husarion/husarion_rosbridge); lands with the asset milestone.)
+A conformance suite ships with the reference server ([`husarion_asset_server`](https://github.com/husarion/husarion_asset_server), the `asset_conformance` binary) so third-party providers can self-validate against this standard:
+
+```bash
+asset_conformance --service /your_provider/get_asset \
+  --uri package://your_pkg/some/asset.dae
+```
+
+It checks full + chunked fetch, `content_hash` stability/determinism, and the security rules (unknown-package + `..` traversal rejection), exiting non-zero on any failure.
 
 ## Build
 
